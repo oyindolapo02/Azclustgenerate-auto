@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+
+servicefunctions() {
+
+    for services in *.yaml; do
+        if [[ $services == *service* ]]; then
+            echo "$services"
+            servicesapplication=$(kubectl apply -n dev -f $services)
+            if [[ $servicesapplication ]]; then
+                echo "appilcation completed"
+            else
+                echo "there was an error or ther is an error while completing"
+            fi
+        else
+            echo "does not exist"
+        fi
+        
+    done
+
+}
+
+# servicefunctions
+
+configfunct(){
+    for configs in *.yaml;
+    do
+        if [[ $configs == *config* ]];then
+            echo "$configs"
+            applyconfig=$(kubectl apply -n dev -f $configs)
+            if kubectl apply -n dev -f $configs; then
+                echo "configuration applied successful"
+            else
+                echo "apply not successful"
+            fi
+        else
+            echo "file with the name config does not exists"
+        fi
+    done
+}
+
+# configfunct
+
+startVolume() {
+    for pvc in *yaml;
+    do
+        if [[ $pvc == *storageclass* ]] && [[ -f "$pvc" ]]; then
+            echo "applying this file first $pvc"
+            applyfile=$(kubectl apply -f $pvc)
+            if [[ $? -eq 0 ]]; then
+                for vol in *yaml; do
+                    echo "working"
+                    if [[ $vol == *volume* ]] &&  [[ -f "$vol" ]];then
+                        echo "this are the $vol"
+                        cat $vol
+                        pvcName=$(grep "name:" $vol | awk -F ':' '{print $2}')
+                        if [[ -n "$pvcName" ]]; then 
+                            expo    rt $pvcName
+                        fi
+                        applyvol=$(kubectl apply -n dev -f $vol)
+                        if kubectl apply -n dev -f $vol && [[ $? -eq 0 ]];then
+                            echo "suceessfully applied pvc volume"
+                            # getpvcvolumename=$(grep "name:" $vol | awk -F':' '{print $2}')
+                            # ifBound=$(kubectl get svc )
+                        else
+                            echo "there is an error"
+                            exit 1
+                        fi
+                    else
+                        echo "pvc or pv is either not present or some else happened"
+                    fi
+                done
+            else
+                echo "storageclass not present"
+            fi
+        else
+            echo "not true"
+        fi
+    done
+}
+
+# startVolume
+
+echo $pvcName
+echo "this the $pvcName been exported out its variable"
+
+deployfuncstarter(){
+    if servicefunctions && configfunct && startVolume ;then
+            for deployment in *.yaml;do
+                if [[ $deployment == *deployment* ]];then
+                    echo "$deployment"
+                    applyfile=$(kubectl apply -n dev -f $deployment)
+                    if kubectl get pods -n dev | grep -oE "CrashLoopBackOff|ImagePullBackOff|CreateContainerConfigError";then
+                        echo "error deploying"
+                    else
+                        echo "suceessful"
+                    fi
+                else
+                    echo "deployment does not match"
+                fi
+            done
+    else
+        echo "something went wrong"
+    fi
+}
+
+deployfuncstarter
+
+

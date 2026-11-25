@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: volgaincfrontenddeployment
+  namespace: dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: volgafrontend-labels  
+  template:
+    metadata:
+      labels:
+        app: volgafrontend-labels
+    spec:
+      containers:
+        - name: volgainc-container
+          image: oyindolapo02/volgaincweb:v1
+          ports:
+            - containerPort: 5173

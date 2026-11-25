@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mymongostatefulset
+  namespace: dev
+spec:
+  selector:
+    matchLabels:
+      app: mongodb-lables
+  serviceName: mymongoservice
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: mongodb-labels
+    spec:
+      containers:
+      - name: mongodatab-container
+        image: mongo
+        ports:
+        - containerPort: 27017
+          targetPort: 27017
+        volumeMounts:
+        - name: mongodbfolder
+          mountPath: /data/db
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodatabase
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 1Gi
+
+

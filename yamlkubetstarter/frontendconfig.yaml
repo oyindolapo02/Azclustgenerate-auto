@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: volgainc-frontend-config
+  namespace: dev
+data:
+  app-name: volgabackend.com
+  frontendUrl: http://volgafrontend.com

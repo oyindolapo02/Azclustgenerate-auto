@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: volgaincbackenddeployment
+  namespace: dev
+
+spec:
+  replicas: 3
+  
+  selector:
+    matchLabels:
+      app: volgainc-backend-labels
+
+  template:
+    metadata:
+      labels:
+        app: volgainc-backend-labels
+    
+    spec:
+      containers:
+        - name: volgaincbackend-containerport
+          image: oyindolapo02/volgabackend:v1.2
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: containerdocs-storage
+              mountPath: /python-docker/static/uploads
+      volumes:
+        - name: containerdocs-storage
+          persistentVolumeClaim:
+            claimName: legal-doc-pvc

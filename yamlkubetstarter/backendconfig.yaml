@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: volgainc-backend-config
+  namespace: dev
+data:
+  app-nam: volgabackend
+  backend-url: https://backendvolga-service:5000
+
