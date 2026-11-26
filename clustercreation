@@ -39,8 +39,15 @@ azurecluter() {
                             if [[ -z "$myclust" ]];then
                                 if az aks create --resource-group $setresourcename2 --name $Clustername --node-count 1 --tier free --node-vm-size Standard_B2s_v2 --generate-ssh-keys ;then
                                     az aks get-credentials --resource-group $setresourcename2 --name $Clustername
-                                    echo "successful"
-                                    echo "this are your available clusters"
+                                    echo "cluster creation successful"
+                                    if kubectl get nodes;then
+                                        echo "successful"
+                                        kubectl get nodes
+                                    else
+                                        echo "overwriting existing kubeconfig"
+                                        az aks get-credentials -g $setresourcename2 --name $Clustername --overwrite-existing
+                                        kubectl get nodes
+                                    fi
                                     az aks list --output table
                                     break
                                 fi
