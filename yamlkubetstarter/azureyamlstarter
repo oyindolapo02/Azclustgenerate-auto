@@ -54,7 +54,7 @@ startVolume() {
                         cat $vol
                         pvcName=$(grep "name:" $vol | awk -F ':' '{print $2}')
                         if [[ -n "$pvcName" ]]; then 
-                            export $pvcName
+                            expo    rt $pvcName
                         fi
                         applyvol=$(kubectl apply -n dev -f $vol)
                         if kubectl apply -n dev -f $vol && [[ $? -eq 0 ]];then
