@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: volgainc-container
-          image: oyindolapo02/volgaincweb:v1
+          image: oyindolapo02/volgaincweb:v2.2
           ports:
             - containerPort: 5173

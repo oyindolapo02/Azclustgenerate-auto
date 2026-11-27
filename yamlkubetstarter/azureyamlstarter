@@ -45,7 +45,7 @@ startVolume() {
     do
         if [[ $pvc == *storageclass* ]] && [[ -f "$pvc" ]]; then
             echo "applying this file first $pvc"
-            applyfile=$(kubectl apply -f $pvc)
+            applyfile=$(kubectl apply -f $pvc) 
             if [[ $? -eq 0 ]]; then
                 for vol in *yaml; do
                     echo "working"
@@ -53,9 +53,10 @@ startVolume() {
                         echo "this are the $vol"
                         cat $vol
                         pvcName=$(grep "name:" $vol | awk -F ':' '{print $2}')
-                        if [[ -n "$pvcName" ]]; then 
+                        if [[ -n "$pvcName" ]]; then
+                            echo "$pvcName"
                             export $pvcName
-                        fi
+                        fi 
                         applyvol=$(kubectl apply -n dev -f $vol)
                         if kubectl apply -n dev -f $vol && [[ $? -eq 0 ]];then
                             echo "suceessfully applied pvc volume"
