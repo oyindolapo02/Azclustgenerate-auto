@@ -14,8 +14,36 @@ spec:
       labels:
         app: volgafrontend-labels
     spec:
-      containers:
-        - name: volgainc-container
-          image: oyindolapo02/volgaincweb:v2.2
+      volumes:
+        - name: frontendsidecar-volume
+          emptyDir: {}
+      initContainers:
+        - name: nginx-sidecar
+          image: nginx:alpine
+          restartPolicy: Always
           ports:
             - containerPort: 5173
+          command:
+            - sh
+            - -c
+            - |
+              cat <<'EOF' > /etc/nginx/conf.d/default.conf
+              server {
+                  listen 5173;
+                  root /usr/share/nginx/html;
+                  index index.html;
+                  location / {
+                      try_files $uri $uri/ /index.html;
+                  }
+              }
+              EOF
+              exec nginx -g 'daemon off;'
+          volumeMounts:
+            - name: frontendsidecar-volume
+              mountPath: /usr/share/nginx/html
+      containers:
+        - name: volgainc-container
+          image: oyindolapo02/volgaincweb:v2.4
+          volumeMounts:
+            - name: frontendsidecar-volume
+              mountPath: /app/shared-dist

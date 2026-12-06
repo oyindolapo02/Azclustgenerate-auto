@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: volgaincbackend-containerport
-          image: oyindolapo02/volgabackend:v1.2
+          image: oyindolapo02/volgabackend:v1.3
           ports:
             - containerPort: 5000
           volumeMounts:

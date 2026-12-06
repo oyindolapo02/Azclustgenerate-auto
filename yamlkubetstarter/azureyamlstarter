@@ -21,6 +21,22 @@ servicefunctions() {
 
 # servicefunctions
 
+secret() {
+    for secret in *.yaml; do
+        if [[ $secret == *secrete* ]]; then
+            kubectl apply -n dev -f $secret
+            echo "secret applied suceessfully"
+            printf '%s' 'postgres' | base64
+            printf '%s' 'oyindolapo' | base64
+        else
+            echo "no secret to apply"
+        fi
+    done
+}
+
+secret
+
+
 configfunct(){
     for configs in *.yaml;
     do
@@ -51,11 +67,12 @@ startVolume() {
                     echo "working"
                     if [[ $vol == *volume* ]] &&  [[ -f "$vol" ]];then
                         echo "this are the $vol"
-                        cat $vol
+                        # cat $vol
                         pvcName=$(grep "name:" $vol | awk -F ':' '{print $2}')
                         if [[ -n "$pvcName" ]]; then
                             echo "$pvcName"
-                            export $pvcName
+                            # volumeName=($pvcName -print )
+                            # export $pvcName
                         fi 
                         applyvol=$(kubectl apply -n dev -f $vol)
                         if kubectl apply -n dev -f $vol && [[ $? -eq 0 ]];then
@@ -81,29 +98,41 @@ startVolume() {
 
 # startVolume
 
-echo $pvcName
-echo "this the $pvcName been exported out its variable"
+# echo $pvcName
+# echo "this the $pvcName been exported out its variable"
 
-deployfuncstarter(){
-    if servicefunctions && configfunct && startVolume ;then
-            for deployment in *.yaml;do
-                if [[ $deployment == *deployment* ]];then
-                    echo "$deployment"
-                    applyfile=$(kubectl apply -n dev -f $deployment)
-                    if kubectl get pods -n dev | grep -oE "CrashLoopBackOff|ImagePullBackOff|CreateContainerConfigError";then
-                        echo "error deploying"
-                    else
-                        echo "suceessful"
-                    fi
-                else
-                    echo "deployment does not match"
-                fi
-            done
-    else
-        echo "something went wrong"
-    fi
+statefulset() {
+    for statefulset in *.yaml; do
+        if [[ $statefulset == *statefulset* ]]; then
+            if kubectl apply -n dev -f $statefulset; then
+                echo "successfully applied $statefulset"
+            else
+                echo "stateful set never applied"
+            fi
+        fi
+    done
 }
 
-deployfuncstarter
+# deployfuncstarter(){
+#     if servicefunctions && configfunct && startVolume && secret && statefulset;then
+#             for deployment in *.yaml;do
+#                 if [[ $deployment == *deployment* ]];then
+#                     echo "$deployment"
+#                     applyfile=$(kubectl apply -n dev -f $deployment)
+#                     if kubectl get pods -n dev | grep -oE "CrashLoopBackOff|ImagePullBackOff|CreateContainerConfigError";then
+#                         echo "error deploying"
+#                     else
+#                         echo "suceessful"
+#                     fi
+#                 else
+#                     echo "deployment does not match"
+#                 fi
+#             done
+#     else
+#         echo "something went wrong"
+#     fi
+# }
+
+# deployfuncstarter
 
 

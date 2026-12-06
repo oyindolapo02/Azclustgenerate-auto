@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: volgapostgres-config
+
+data:
+  DB_HOST: volgaindb-service:5432
+  DB_NAME: myapp

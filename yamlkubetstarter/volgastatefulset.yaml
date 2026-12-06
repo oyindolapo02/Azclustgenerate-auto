@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: volgaincdbstatefulset
+  namespace: dev
+spec:
+  selector:
+    matchLabels:
+      app: volgaincdb
+  serviceName: volgaindb-service
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: volgaincdb
+    spec:
+      containers:
+        - name: volgadb-cont
+          image: postgres
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: volgaincdatabase
+              mountPath: /var/lib/postgresql
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: volgapostgres-secret
+                  key: DB_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: volgapostgres-secret
+                  key: DB_PASSWORD
+
+  volumeClaimTemplates:
+  - metadata:
+      name: volgaincdatabase
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: dynamic-backendstorageclass
+      resources:
+        requests:
+          storage: 1Gi
