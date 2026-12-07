@@ -33,6 +33,7 @@ spec:
                 secretKeyRef:
                   name: volgapostgres-secret
                   key: DB_PASSWORD
+                  
 
   volumeClaimTemplates:
   - metadata:
