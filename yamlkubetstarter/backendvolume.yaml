@@ -1,12 +1,29 @@
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: config-secret-storage
+#   namespace: dev
+# spec:
+#   resources:
+#     requests:
+#       storage: 2Gi
+#   storageClassName: dynamic-backendstorageclass
+#   accessModes:
+#     - ReadWriteOnce
+
+---
+
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: legal-doc-pvc
+  name: image-docs-storage
   namespace: dev
 spec:
   resources:
     requests:
-      storage: 1Gi
+      storage: 2Gi
+  volumeMode: Filesystem
   storageClassName: dynamic-backendstorageclass
   accessModes:
     - ReadWriteOnce
+

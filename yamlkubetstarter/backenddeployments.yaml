@@ -20,13 +20,29 @@ spec:
     spec:
       containers:
         - name: volgaincbackend-containerport
-          image: oyindolapo02/volgabackend:v1.3
+          image: oyindolapo02/volgabackend:v1.5
           ports:
             - containerPort: 5000
           volumeMounts:
-            - name: containerdocs-storage
+            - name: backend-shared-storage
               mountPath: /python-docker/static/uploads
+              readOnly: true
+            # - name: backend-shared-storage
+            #   mountPath: /python-docker/static/uploads/createproperties
+            #   readOnly: true
+            # - name: backend-shared-storage
+            #   mountPath: /python-docker/static/uploads/properties
+            #   readOnly: true
+      #       - name: config/secret-storage
+      #         mountPath: /etc/config/store
+      #         readOnly: true
+      #       - name: config/secret-storage
+      #         mountPath: /etc/secret/store
+      #         readOnly: true
       volumes:
-        - name: containerdocs-storage
+        # - name: config/secret-storage
+        #   persistentVolumeClaim:
+        #     claimName: config/secret-storage
+        - name: backend-shared-storage
           persistentVolumeClaim:
-            claimName: legal-doc-pvc
+            claimName: image-docs-storage

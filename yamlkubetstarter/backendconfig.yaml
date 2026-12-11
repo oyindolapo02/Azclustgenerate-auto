@@ -4,7 +4,7 @@ metadata:
   name: volgainc-backend-config
   namespace: dev
 data:
-  app-nam: volgabackend
+  app-name: volgabackend
   backend-url: https://backendvolga-service:5000
 
 

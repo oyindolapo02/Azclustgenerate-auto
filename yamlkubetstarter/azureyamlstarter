@@ -1,5 +1,28 @@
 #!/usr/bin/env bash
 
+# clusterCreation(){
+#     pwd
+#     cd ..
+#     if ./clustercreation; then
+#         pwd
+#         cd yamlkubetstarter
+#         pwd
+#         kubectl apply -f volganamespace.yaml
+#         if [[ $? -eq 0  ]]; then
+#             echo "succesful to this point"
+#             ./azureyamlstarter
+#         else
+#             exit 1
+#         fi
+#     else
+#         echo "not found"
+#     fi
+
+# }
+
+# clusterCreation
+
+
 servicefunctions() {
 
     for services in *.yaml; do
@@ -34,7 +57,7 @@ secret() {
     done
 }
 
-secret
+# secret
 
 
 configfunct(){
@@ -113,26 +136,27 @@ statefulset() {
     done
 }
 
-# deployfuncstarter(){
-#     if servicefunctions && configfunct && startVolume && secret && statefulset;then
-#             for deployment in *.yaml;do
-#                 if [[ $deployment == *deployment* ]];then
-#                     echo "$deployment"
-#                     applyfile=$(kubectl apply -n dev -f $deployment)
-#                     if kubectl get pods -n dev | grep -oE "CrashLoopBackOff|ImagePullBackOff|CreateContainerConfigError";then
-#                         echo "error deploying"
-#                     else
-#                         echo "suceessful"
-#                     fi
-#                 else
-#                     echo "deployment does not match"
-#                 fi
-#             done
-#     else
-#         echo "something went wrong"
-#     fi
-# }
+deployfuncstarter(){
+    echo "resource group creates along side cluster and namespace"
+    if servicefunctions && configfunct && startVolume && secret && statefulset;then
+            for deployment in *.yaml;do
+                if [[ $deployment == *deployment* ]];then
+                    echo "$deployment"
+                    applyfile=$(kubectl apply -n dev -f $deployment)
+                    if kubectl get pods -n dev | grep -oE "CrashLoopBackOff|ImagePullBackOff|CreateContainerConfigError";then
+                        echo "error deploying"
+                    else
+                        echo "suceessful"
+                    fi
+                else
+                    echo "deployment does not match"
+                fi
+            done
+    else
+        echo "something went wrong"
+    fi
+}
 
-# deployfuncstarter
+deployfuncstarter
 
 
