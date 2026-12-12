@@ -5,6 +5,5 @@ metadata:
   namespace: dev
 data:
   app-name: volgabackend
-  backend-url: https://backendvolga-service:5000
-
-
+  DB_HOST: volgaindb-service
+  DB_PORT: "5432"

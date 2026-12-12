@@ -23,6 +23,11 @@ spec:
             - name: volgaincdatabase
               mountPath: /var/lib/postgresql
           env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: volgapostgres-config
+                  key: POSTGRES_DB
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:

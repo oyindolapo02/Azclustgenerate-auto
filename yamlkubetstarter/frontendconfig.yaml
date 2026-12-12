@@ -4,5 +4,6 @@ metadata:
   name: volgainc-frontend-config
   namespace: dev
 data:
-  app-name: volgabackend.com
+  app-name: volga.com
   frontendUrl: http://volgafrontend.com
+  backend_Host: backendvolga-service

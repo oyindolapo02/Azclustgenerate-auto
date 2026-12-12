@@ -5,4 +5,4 @@ metadata:
 
 data:
   DB_HOST: volgaindb-service:5432
-  DB_NAME: myapp
+  POSTGRES_DB: myapp
